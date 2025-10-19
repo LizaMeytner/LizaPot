@@ -1,0 +1,40 @@
+<LobbyScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        BoxLayout:
+            size_hint_y: 0.15
+            spacing: 10
+
+            Label:
+                id: balance_label
+                text: 'Баланс: 0'
+                font_size: '20sp'
+
+            Button:
+                text: 'ПОПОЛНИТЬ +100'
+                size_hint_x: 0.4
+                on_press: root.add_balance()
+
+        Label:
+            text: 'ВЫБЕРИТЕ ИГРУ'
+            font_size: '24sp'
+            size_hint_y: 0.1
+
+        GridLayout:
+            cols: 2
+            spacing: 15
+            padding: 20
+            size_hint_y: 0.6
+
+            Button:
+                text: 'SLOT MACHINE'
+                font_size: '20sp'
+                on_press: root.play_game('Slot Machine')
+
+        Button:
+            text: 'ВЫЙТИ'
+            size_hint_y: 0.1
+            on_press: app.root.current = 'login'

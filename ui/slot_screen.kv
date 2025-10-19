@@ -1,0 +1,43 @@
+<GameScreen>:
+    game_layout: game_layout
+
+    canvas.before:
+        Color:
+            rgba: 0.1, 0.05, 0.15, 1  # Темно-фиолетовый фон
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 15
+        spacing: 10
+
+        # Верхняя панель
+        BoxLayout:
+            size_hint_y: 0.08
+            spacing: 10
+
+            Button:
+                text: '← НАЗАД'
+                size_hint_x: 0.2
+                font_size: '14sp'
+                background_color: 0.8, 0.2, 0.2, 1
+                background_normal: ''
+                color: 1, 1, 1, 1
+                on_press: app.root.current = 'lobby'
+
+            Label:
+                text: '🎰 АВТОМАТЫ'
+                font_size: '20sp'
+                color: 1, 1, 1, 1
+                size_hint_x: 0.6
+                bold: True
+
+            Widget:
+                size_hint_x: 0.2
+
+        # Контейнер для игры (здесь появится SlotWidget)
+        BoxLayout:
+            id: game_layout
+            orientation: 'vertical'

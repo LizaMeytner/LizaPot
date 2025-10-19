@@ -1,0 +1,35 @@
+<LoginScreen>:
+    username_input: username_input
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 30
+
+        Label:
+            text: '🎮 ИГРОВОЕ ЛОББИ'
+            font_size: '32sp'
+            size_hint_y: 0.3
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 20
+
+            Label:
+                text: 'Введите имя игрока:'
+                font_size: '20sp'
+
+            TextInput:
+                id: username_input
+                multiline: False
+                font_size: '20sp'
+                size_hint_y: None
+                height: '50sp'
+                on_text_validate: root.try_login()
+
+            Button:
+                text: 'ВОЙТИ / ЗАРЕГИСТРИРОВАТЬСЯ'
+                font_size: '18sp'
+                size_hint_y: None
+                height: '60sp'
+                on_press: root.try_login()

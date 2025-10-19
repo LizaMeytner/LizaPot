@@ -1,0 +1,39 @@
+#:set primary_color 0.2, 0.6, 0.8, 1
+#:set secondary_color 0.9, 0.4, 0.2, 1
+#:set success_color 0.2, 0.8, 0.4, 1
+#:set dark_bg 0.1, 0.1, 0.2, 1
+#:set light_text 1, 1, 1, 1
+#:set dark_text 0.1, 0.1, 0.1, 1
+
+<StyledButton@Button>:
+    background_color: primary_color
+    background_normal: ''
+    color: light_text
+    font_size: '18sp'
+    bold: True
+    border: (10, 10, 10, 10)
+    size_hint_y: None
+    height: '50sp'
+
+<StyledLabel@Label>:
+    color: light_text
+    font_size: '18sp'
+    text_size: self.size
+    halign: 'center'
+    valign: 'middle'
+
+<StyledTextInput@TextInput>:
+    background_color: 1, 1, 1, 0.9
+    foreground_color: dark_text
+    font_size: '18sp'
+    size_hint_y: None
+    height: '50sp'
+    padding: [10, 10]
+
+<Background@Widget>:
+    canvas.before:
+        Color:
+            rgba: dark_bg
+        Rectangle:
+            pos: self.pos
+            size: self.size
